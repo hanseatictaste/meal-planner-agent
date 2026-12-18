@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment, secrets & local project config
+.env
+.env.*
+!.env.example
+.firebaserc
+
+# Testing, linting & ADK local state
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.adk/
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,108 @@
+{
+  "eval_set_id": "meal_planner_evalset",
+  "name": "Smart Meal Planner Eval Set",
+  "description": "Verifies preference capture, recipe filtering, and consolidated grocery list generation.",
+  "eval_cases": [
+    {
+      "eval_id": "vegan_no_broccoli_plan",
+      "conversation": [
+        {
+          "invocation_id": "inv_vegan_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I am vegan and I dislike broccoli. Plan 1 quick dinner under 25 minutes and give me the grocery list."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Meal Plan: Quick Chickpea Coconut Curry (chickpea_curry, 20 minutes). Consolidated Grocery List: canned chickpeas (2 cans), coconut milk (1 can), curry powder (1 tbsp), spinach (1 bag). Estimated total: $9.00."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "save_dietary_preferences",
+                "args": {
+                  "diet": "vegan",
+                  "disliked_ingredients": ["broccoli"]
+                }
+              },
+              {
+                "name": "search_recipes",
+                "args": {
+                  "diet": "vegan",
+                  "max_prep_minutes": 25,
+                  "max_results": 1
+                }
+              },
+              {
+                "name": "build_grocery_list",
+                "args": {
+                  "recipe_ids": ["chickpea_curry"]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "meal_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "pescatarian_quick_dinner",
+      "conversation": [
+        {
+          "invocation_id": "inv_pescatarian_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Find 1 pescatarian dinner under 30 minutes and build my shopping list."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Meal Plan: Sheet-Pan Lemon Herb Salmon (lemon_salmon, 25 minutes). Consolidated Grocery List: asparagus (1 bunch), lemon (2 whole), salmon fillets (2 fillets). Estimated total: $15.70."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_recipes",
+                "args": {
+                  "diet": "pescatarian",
+                  "max_prep_minutes": 30,
+                  "max_results": 1
+                }
+              },
+              {
+                "name": "build_grocery_list",
+                "args": {
+                  "recipe_ids": ["lemon_salmon"]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "meal_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}
